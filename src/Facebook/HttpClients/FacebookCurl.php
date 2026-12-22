@@ -34,7 +34,7 @@ class FacebookCurl
 {
 
     /**
-     * @var resource Curl resource instance
+     * @var \CurlHandle|null Curl handle instance
      */
     protected $curl;
 
@@ -120,10 +120,12 @@ class FacebookCurl
     }
 
     /**
-     * Close the resource connection to curl
+     * Close the curl connection by dropping the handle. Since PHP 8.0
+     * curl_close() does nothing (PHP 8.5 deprecates it), and the handle is
+     * closed once nothing references it.
      */
     public function close()
     {
-        curl_close($this->curl);
+        $this->curl = null;
     }
 }
